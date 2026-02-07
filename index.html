@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern CV Oluşturucu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+        <!-- Editör Paneli (Sol Taraf) -->
+        <div class="editor-panel">
+            <header class="editor-header">
+                <h1>CV Oluşturucu</h1>
+                <p>Bilgilerinizi girin, anında önizleyin.</p>
+                <button id="printBtn" class="primary-btn"><i class="fa-solid fa-print"></i> PDF İndir / Yazdır</button>
+            </header>
+
+            <form id="cvForm">
+                <!-- Kişisel Bilgiler -->
+                <section class="form-section">
+                    <h2><i class="fa-solid fa-user"></i> Kişisel Bilgiler</h2>
+                    <div class="input-group">
+                        <label>Profil Fotoğrafı</label>
+                        <div class="file-upload-wrapper">
+                            <input type="file" id="inputImage" accept="image/*">
+                            <span class="file-custom-btn"><i class="fa-solid fa-cloud-arrow-up"></i> Fotoğraf
+                                Yükle</span>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Ad Soyad</label>
+                        <input type="text" id="inputName" placeholder="Adınız Soyadınız" value="Ahmet Yılmaz">
+                    </div>
+                    <div class="input-group">
+                        <label>Meslek / Ünvan</label>
+                        <input type="text" id="inputTitle" placeholder="Örn: Yazılım Mühendisi"
+                            value="Yazılım Geliştirici">
+                    </div>
+                    <div class="row">
+                        <div class="input-group">
+                            <label>Telefon</label>
+                            <input type="tel" id="inputPhone" placeholder="+90 555 123 45 67" value="+90 555 123 45 67">
+                        </div>
+                        <div class="input-group">
+                            <label>E-posta</label>
+                            <input type="email" id="inputEmail" placeholder="ornek@domain.com"
+                                value="ahmet@example.com">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="input-group">
+                            <label>Konum</label>
+                            <input type="text" id="inputLocation" placeholder="İstanbul, Türkiye"
+                                value="İstanbul, Türkiye">
+                        </div>
+                        <div class="input-group">
+                            <label>Web Sitesi / LinkedIn</label>
+                            <input type="text" id="inputWeb" placeholder="linkedin.com/in/..."
+                                value="linkedin.com/in/ahmet">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Hakkımda -->
+                <section class="form-section">
+                    <h2><i class="fa-solid fa-align-left"></i> Kariyer Özeti</h2>
+                    <div class="input-group">
+                        <textarea id="inputSummary" rows="4"
+                            placeholder="Kendinizi ve hedeflerinizi kısaca anlatın...">Deneyimli ve tutkulu bir yazılım geliştirici. Modern web teknolojileri konusunda uzmanlaşmış, kullanıcı dostu ve performanslı uygulamalar geliştirmeyi hedefleyen bir profesyonel.</textarea>
+                    </div>
+                </section>
+
+                <!-- Deneyim -->
+                <section class="form-section">
+                    <div class="section-header">
+                        <h2><i class="fa-solid fa-briefcase"></i> İş Deneyimi</h2>
+                        <button type="button" class="add-btn" id="addExperience"><i class="fa-solid fa-plus"></i>
+                            Ekle</button>
+                    </div>
+                    <div id="experienceList">
+                        <!-- Deneyim girdileri JS ile buraya eklenecek -->
+                    </div>
+                </section>
+
+                <!-- Eğitim -->
+                <section class="form-section">
+                    <div class="section-header">
+                        <h2><i class="fa-solid fa-graduation-cap"></i> Eğitim</h2>
+                        <button type="button" class="add-btn" id="addEducation"><i class="fa-solid fa-plus"></i>
+                            Ekle</button>
+                    </div>
+                    <div id="educationList">
+                        <!-- Eğitim girdileri JS ile buraya eklenecek -->
+                    </div>
+                </section>
+
+                <!-- Yetenekler -->
+                <section class="form-section">
+                    <div class="section-header">
+                        <h2><i class="fa-solid fa-star"></i> Yetenekler</h2>
+                        <button type="button" class="add-btn" id="addSkill"><i class="fa-solid fa-plus"></i>
+                            Ekle</button>
+                    </div>
+                    <div id="skillsList" class="skills-grid">
+                        <!-- Yetenek girdileri JS ile buraya eklenecek -->
+                    </div>
+                </section>
+            </form>
+        </div>
+
+        <!-- Önizleme Paneli (Sağ Taraf) -->
+        <div class="preview-panel">
+            <div class="cv-page" id="cvPreview">
+                <!-- Modern Header -->
+                <header class="cv-header">
+                    <div class="header-left">
+                        <h1 id="previewName">Ahmet Yılmaz</h1>
+                        <p class="job-title" id="previewTitle">Yazılım Geliştirici</p>
+                        <ul class="header-contact">
+                            <li><i class="fa-solid fa-phone"></i> <span id="previewPhone">+90 555 123 45 67</span></li>
+                            <li><i class="fa-solid fa-envelope"></i> <span id="previewEmail">ahmet@example.com</span>
+                            </li>
+                            <li><i class="fa-solid fa-location-dot"></i> <span id="previewLocation">İstanbul,
+                                    Türkiye</span></li>
+                            <li><i class="fa-solid fa-globe"></i> <span id="previewWeb">linkedin.com/in/ahmet</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="header-right">
+                        <div class="profile-frame">
+                            <span id="previewInitials">AY</span>
+                            <img id="previewImage" alt="Profil">
+                        </div>
+                    </div>
+                </header>
+
+                <div class="cv-body">
+                    <!-- Sol Sütun (Özet + Deneyim) -->
+                    <main class="main-column">
+                        <section class="cv-section">
+                            <h3 class="section-title"><i class="fa-solid fa-user"></i> Hakkımda</h3>
+                            <p id="previewSummary" class="summary-text">Deneyimli ve tutkulu bir yazılım geliştirici.
+                                Modern web teknolojileri konusunda uzmanlaşmış, kullanıcı dostu ve performanslı
+                                uygulamalar geliştirmeyi hedefleyen bir profesyonel.</p>
+                        </section>
+
+                        <section class="cv-section">
+                            <h3 class="section-title"><i class="fa-solid fa-briefcase"></i> İş Deneyimi</h3>
+                            <div class="timeline" id="previewExperience">
+                                <!-- Deneyimler JS ile dolacak -->
+                            </div>
+                        </section>
+                    </main>
+
+                    <!-- Sağ Sütun (Eğitim + Yetenekler) -->
+                    <aside class="side-column">
+                        <section class="cv-section">
+                            <h3 class="section-title"><i class="fa-solid fa-layer-group"></i> Yetenekler</h3>
+                            <div class="skills-wrapper" id="previewSkills">
+                                <!-- Yetenekler JS ile dolacak -->
+                            </div>
+                        </section>
+
+                        <section class="cv-section">
+                            <h3 class="section-title"><i class="fa-solid fa-graduation-cap"></i> Eğitim</h3>
+                            <div class="education-list" id="previewEducation">
+                                <!-- Eğitimler JS ile dolacak -->
+                            </div>
+                        </section>
+                    </aside>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
